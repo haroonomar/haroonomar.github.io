@@ -27,6 +27,8 @@ html{
   font-size:75%;
   overflow-x:hidden;
   scroll-padding-top:calc(var(--header-h) + 18px);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 
 body{
@@ -462,6 +464,7 @@ main{
 
 .hero{
   position:relative;
+  min-height:100vh;
   min-height:100svh;
   display:flex;
   align-items:center;
@@ -785,6 +788,9 @@ main{
   width:min(var(--container),calc(100% - 2.8rem));
   margin:0 auto;
   padding:clamp(4rem,7vw,6.5rem) 0;
+}
+.service-card,.project-card,.skill-column,.about-content,.contact-copy,.contact-form,.project-info{
+  min-width:0;
 }
 .section-heading{
   max-width:780px;
@@ -1419,6 +1425,9 @@ main{
 }
 
 @media (max-width:900px){
+  :root{
+    --header-h:76px;
+  }
   .header{
     height:76px;
   }
@@ -1453,6 +1462,10 @@ main{
   }
   .menu-toggle{
     display:flex;
+    order:3;
+  }
+  .lang-toggle{
+    order:2;
   }
   .header-cta{
     display:none;
