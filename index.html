@@ -1,323 +1,444 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Haroon Omar - Web Developer Portfolio">
-    <title>Haroon Omar | Web Developer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="هارون عمر — برنامه‌نویس موبایل و وب؛ طراحی و توسعه اپلیکیشن‌ها و وب‌سایت‌های مدرن، سریع و کاربرپسند.">
+  <meta name="theme-color" content="#07090d">
+  <title>هارون عمر | برنامه‌نویس موبایل و وب</title>
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Boxicons -->
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="preload" as="image" href="portrait.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .page-loader{display:none}
+      .reveal{opacity:1;transform:none;filter:none}
+      .media-shell>.skeleton{display:none}
+      .media-image{opacity:1}
+    </style>
+  </noscript>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
 
-    <!-- Header -->
-    <header class="header">
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-blob bg-blob-a"></div>
+    <div class="bg-blob bg-blob-b"></div>
+    <div class="bg-blob bg-blob-c"></div>
+  </div>
 
-        <a href="#home" class="logo">
-            Haroon <span>Omar</span>
-        </a>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-header">
+        <span class="skeleton skeleton-logo"></span>
+        <span class="skeleton skeleton-nav"></span>
+        <span class="skeleton skeleton-nav"></span>
+        <span class="skeleton skeleton-nav"></span>
+        <span class="skeleton skeleton-button-small"></span>
+      </div>
+      <div class="loader-hero">
+        <div class="loader-copy">
+          <span class="skeleton skeleton-badge"></span>
+          <span class="skeleton skeleton-title"></span>
+          <span class="skeleton skeleton-title skeleton-title-short"></span>
+          <span class="skeleton skeleton-text"></span>
+          <span class="skeleton skeleton-text skeleton-text-short"></span>
+          <div class="loader-actions">
+            <span class="skeleton skeleton-button"></span>
+            <span class="skeleton skeleton-button skeleton-button-ghost"></span>
+          </div>
+        </div>
+        <span class="skeleton skeleton-portrait"></span>
+      </div>
+      <div class="loader-grid">
+        <span class="skeleton skeleton-card"></span>
+        <span class="skeleton skeleton-card"></span>
+        <span class="skeleton skeleton-card"></span>
+        <span class="skeleton skeleton-card"></span>
+        <span class="skeleton skeleton-card"></span>
+        <span class="skeleton skeleton-card"></span>
+      </div>
+    </div>
+  </div>
 
-        <i class="bx bx-menu" id="menu-icon"></i>
+  <header class="header" id="header">
+    <a href="#home" class="logo" aria-label="هارون عمر — صفحه اصلی">
+      هارون<span>عمر</span>
+    </a>
 
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="navbar">
+      <span></span><span></span><span></span>
+    </button>
 
-        <!-- Contact Me Button -->
-        <a href="https://wa.me/+93708200014?text=Hello%20Haroon!%20I%20want%20to%20hire%20you."
-           class="gradient-btn"
-           target="_blank"
-           rel="noopener noreferrer">
-            Contact Me
-        </a>
+    <nav class="navbar" id="navbar" aria-label="ناوبری اصلی">
+      <a href="#home" class="nav-link active">خانه</a>
+      <a href="#about" class="nav-link">درباره من</a>
+      <a href="#services" class="nav-link">خدمات</a>
+      <a href="#skills" class="nav-link">مهارت‌ها</a>
+      <a href="#projects" class="nav-link">نمونه‌کارها</a>
+      <a href="#contact" class="nav-link">تماس</a>
+    </nav>
 
-    </header>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Change language">English</button>
 
-    <!-- Home Section -->
-    <section class="home" id="home">
+    <a class="header-cta" href="https://wa.me/+93708200014?text=سلام%20هارون!%20می‌خواهم%20با%20تو%20همکاری%20کنم." target="_blank" rel="noopener noreferrer">
+      شروع پروژه
+    </a>
+  </header>
 
-        <div class="home-content">
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="grid-lines"></div>
+      </div>
 
-            <h1>Hi It's Haroon <span>Omar</span></h1>
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge reveal" data-reveal="down">
+            <span class="pulse-dot"></span>
+            آماده پذیرش پروژه‌های جدید
+          </div>
 
-            <h3>I'm a <span>Web Developer</span></h3>
+          <h1 class="reveal" data-reveal="up" data-delay="100">
+            سلام، من <span class="gradient-text">هارون عمر</span> هستم
+          </h1>
 
-            <p class="home-desc">
-                I build fast, responsive websites and web applications with clean code and beautiful design.
-            </p>
+          <h2 class="hero-role reveal" data-reveal="up" data-delay="220">
+            <span class="role-prefix">برنامه‌نویس</span>
+            <span class="role-word" id="roleWord">موبایل و وب</span>
+          </h2>
 
-            <!-- Social Icons -->
-            <div class="social-icons">
+          <p class="hero-description reveal" data-reveal="up" data-delay="340">
+            اپلیکیشن‌های موبایل و وب‌سایت‌های مدرن می‌سازم؛ از ایده و طراحی رابط کاربری تا توسعه، بهینه‌سازی عملکرد و تجربه‌ای روان برای کاربر.
+          </p>
 
-                <!-- WhatsApp -->
-                <a href="https://wa.me/+93708200014?text=Hello%20Haroon!%20I%20want%20to%20hire%20you."
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="WhatsApp">
-                    <i class='bx bxl-whatsapp'></i>
-                </a>
+          <div class="hero-actions reveal" data-reveal="up" data-delay="460">
+            <a class="primary-btn magnetic" href="https://wa.me/+93708200014?text=سلام%20هارون!%20می‌خواهم%20با%20تو%20همکاری%20کنم." target="_blank" rel="noopener noreferrer">
+              <i class='bx bxl-whatsapp'></i>
+              مشاوره رایگان
+            </a>
+            <a class="secondary-btn magnetic" href="#projects">مشاهده نمونه‌کارها</a>
+          </div>
 
-                <!-- Telegram -->
-                <a href="https://t.me/@haroon_omar"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Telegram">
-                    <i class='bx bxl-telegram'></i>
-                </a>
-
-                <!-- Facebook -->
-                <a href="https://facebook.com/haroon.omar.311"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Facebook">
-                    <i class='bx bxl-facebook'></i>
-                </a>
-
-                <!-- LinkedIn -->
-                <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="LinkedIn">
-                    <i class='bx bxl-linkedin'></i>
-                </a>
-
-                <!-- GitHub -->
-                <a href="https://github.com/YOUR_GITHUB_USERNAME"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="GitHub">
-                    <i class='bx bxl-github'></i>
-                </a>
-
-                <!-- Email -->
-                <a href="mailto:haroon1234qwer5t@gmail.com"
-                   aria-label="Email">
-                    <i class='bx bx-envelope'></i>
-                </a>
-
-
-            </div>
-
-            <!-- Buttons -->
-            <div class="btn-group">
-
-                <a href="https://wa.me/+93708200014?text=Hello%20Haroon!%20I%20want%20to%20hire%20you."
-                   class="btn"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Hire Me
-                </a>
-
-            
-
-            </div>
-
+          <div class="hero-social reveal" data-reveal="up" data-delay="580">
+            <a href="https://wa.me/+93708200014?text=سلام%20هارون!%20می‌خواهم%20با%20تو%20همکاری%20کنم." target="_blank" rel="noopener noreferrer" aria-label="واتساپ">
+              <i class='bx bxl-whatsapp'></i>
+            </a>
+            <a href="https://t.me/@haroon_omar" target="_blank" rel="noopener noreferrer" aria-label="تلگرام">
+              <i class='bx bxl-telegram'></i>
+            </a>
+            <a href="https://facebook.com/haroon.omar.311" target="_blank" rel="noopener noreferrer" aria-label="فیسبوک">
+              <i class='bx bxl-facebook'></i>
+            </a>
+            <a href="mailto:haroon1234qwer5t@gmail.com" aria-label="ایمیل">
+              <i class='bx bx-envelope'></i>
+            </a>
+          </div>
         </div>
 
-        <div class="home-img">
-            <img src="1 png.png" alt="Haroon Omar">
+        <div class="hero-visual reveal" data-reveal="zoom" data-delay="250">
+          <div class="portrait-stage" id="portraitStage">
+            <div class="portrait-ring ring-one"></div>
+            <div class="portrait-ring ring-two"></div>
+            <div class="portrait-ring ring-three"></div>
+            <div class="portrait-frame media-shell" id="portraitFrame">
+              <div class="skeleton skeleton-image" aria-hidden="true"></div>
+              <img class="media-image" src="portrait.jpg" alt="پرتره هارون عمر" draggable="false" fetchpriority="high" decoding="async">
+              <div class="portrait-glow"></div>
+            </div>
+            <div class="floating-card float-card-one">
+              <i class='bx bxl-flutter'></i>
+              <span>Flutter</span>
+            </div>
+            <div class="floating-card float-card-two">
+              <i class='bx bxl-react'></i>
+              <span>React</span>
+            </div>
+            <div class="floating-card float-card-three">
+              <i class='bx bx-code-alt'></i>
+              <span>Clean Code</span>
+            </div>
+          </div>
         </div>
+      </div>
 
+      <div class="scroll-cue" aria-hidden="true">
+        <span>اسکرول کنید</span>
+        <i class='bx bx-chevron-down'></i>
+      </div>
     </section>
-        <!-- About Section -->
-    <section class="about" id="about">
 
-        <div class="about-img">
-            <img src="1 png.png" alt="Haroon Omar">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Flutter</span><i>✦</i><span>Dart</span><i>✦</i><span>React</span><i>✦</i><span>JavaScript</span><i>✦</i><span>HTML & CSS</span><i>✦</i><span>Node.js</span><i>✦</i><span>UI / UX</span><i>✦</i><span>Mobile Apps</span><i>✦</i>
+        <span>Flutter</span><i>✦</i><span>Dart</span><i>✦</i><span>React</span><i>✦</i><span>JavaScript</span><i>✦</i><span>HTML & CSS</span><i>✦</i><span>Node.js</span><i>✦</i><span>UI / UX</span><i>✦</i><span>Mobile Apps</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section about" id="about">
+      <div class="section-heading reveal" data-reveal="down">
+        <span class="eyebrow">درباره من</span>
+        <h2>توسعه‌دهنده‌ای که ایده را به <span class="gradient-text">محصول دیجیتال</span> تبدیل می‌کند</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image reveal" data-reveal="right">
+          <div class="image-frame media-shell tilt-card" id="aboutImage">
+            <div class="skeleton skeleton-image" aria-hidden="true"></div>
+            <img class="media-image" src="portrait.jpg" alt="هارون عمر" draggable="false" loading="lazy" decoding="async">
+          </div>
+          <div class="image-badge">
+            <strong>4+</strong>
+            <span>سال تجربه</span>
+          </div>
         </div>
 
         <div class="about-content">
-            <h2>About <span>Me</span></h2>
+          <p class="lead reveal" data-reveal="left">
+            من هارون عمر هستم؛ برنامه‌نویسی که هم در دنیای موبایل کار می‌کند و هم وب‌سایت و وب‌اپلیکیشن می‌سازد.
+          </p>
+          <p class="reveal" data-reveal="left" data-delay="120">
+            با حدود چهار سال تجربه، روی ساخت رابط‌های کاربری مدرن، اپلیکیشن‌های موبایل، وب‌سایت‌های واکنش‌گرا و بهینه‌سازی عملکرد تمرکز دارم. هدفم این است که محصول نهایی فقط خوب به نظر نرسد؛ سریع، پایدار و خوش‌ساخت هم باشد.
+          </p>
+          <p class="reveal" data-reveal="left" data-delay="240">
+            از مرحله طراحی UX/UI و معماری اولیه تا پیاده‌سازی، تست و تحویل نهایی، می‌توانم پروژه را از صفر تا انتشار همراهی کنم.
+          </p>
 
-            <div class="box-p">
-                <p>
-                    I'm a web developer with 4 years of experience building responsive websites using HTML, CSS, JavaScript and React.
-                </p>
-
-                <p>
-                    I enjoy creating modern interfaces, optimizing performance and developing user-friendly web applications.
-                </p>
+          <div class="stats-grid">
+            <div class="stat-card reveal" data-reveal="zoom" data-delay="80">
+              <strong><span data-counter="4">0</span>+</strong>
+              <span>سال تجربه</span>
             </div>
-
-            <a href="#projects" class="btn">See My Work</a>
-
+            <div class="stat-card reveal" data-reveal="zoom" data-delay="180">
+              <strong><span data-counter="30">0</span>+</strong>
+              <span>پروژه تحویل‌شده</span>
+            </div>
+            <div class="stat-card reveal" data-reveal="zoom" data-delay="280">
+              <strong><span data-counter="12">0</span>+</strong>
+              <span>تکنولوژی</span>
+            </div>
+          </div>
         </div>
-
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
+    <section class="section services" id="services">
+      <div class="section-heading reveal" data-reveal="down">
+        <span class="eyebrow">خدمات من</span>
+        <h2>از ایده تا انتشار، همراه <span class="gradient-text">پروژه شما</span></h2>
+        <p>خدماتی متمرکز بر کیفیت، سرعت و تجربه کاربری برای کسب‌وکارها و ایده‌های شخصی.</p>
+      </div>
 
-        <h2 class="heading">Services</h2>
+      <div class="services-grid">
+        <article class="service-card tilt-card reveal" data-reveal="up" data-delay="0">
+          <div class="service-icon"><i class='bx bx-mobile-alt'></i></div>
+          <h3>توسعه اپلیکیشن موبایل</h3>
+          <p>ساخت اپلیکیشن‌های موبایل با Flutter و تجربه کاربری روان، واکنش‌گرا و مناسب Android و iOS.</p>
+          <span class="service-arrow"><i class='bx bx-left-arrow-alt'></i></span>
+        </article>
 
-        <div class="services-container">
+        <article class="service-card tilt-card reveal" data-reveal="up" data-delay="100">
+          <div class="service-icon"><i class='bx bx-globe'></i></div>
+          <h3>توسعه وب‌سایت و وب‌اپ</h3>
+          <p>طراحی و پیاده‌سازی وب‌سایت‌های مدرن، سریع و ریسپانسیو با React، JavaScript و CSS.</p>
+          <span class="service-arrow"><i class='bx bx-left-arrow-alt'></i></span>
+        </article>
 
-            <div class="service-box">
-                <div class="service-info">
-                    <i class="bx bxl-figma"></i>
-                    <h4>UI / UX Design</h4>
-                    <p>Modern and user-friendly interface design in Figma.</p>
-                </div>
-            </div>
+        <article class="service-card tilt-card reveal" data-reveal="up" data-delay="200">
+          <div class="service-icon"><i class='bx bx-palette'></i></div>
+          <h3>طراحی رابط کاربری</h3>
+          <p>ساخت UI/UX تمیز، مدرن و کاربرمحور که هم زیبا باشد و هم نرخ تبدیل و usability را بالا ببرد.</p>
+          <span class="service-arrow"><i class='bx bx-left-arrow-alt'></i></span>
+        </article>
 
-            <div class="service-box">
-                <div class="service-info">
-                    <i class="bx bxl-css3"></i>
-                    <h4>Frontend Development</h4>
-                    <p>Responsive websites using HTML, CSS, JavaScript and React.</p>
-                </div>
-            </div>
+        <article class="service-card tilt-card reveal" data-reveal="up" data-delay="300">
+          <div class="service-icon"><i class='bx bx-server'></i></div>
+          <h3>بک‌اند و API</h3>
+          <p>طراحی و توسعه APIها و بخش‌های سمت سرور با Node.js برای اتصال داده‌ها و منطق کسب‌وکار.</p>
+          <span class="service-arrow"><i class='bx bx-left-arrow-alt'></i></span>
+        </article>
 
-            <div class="service-box">
-                <div class="service-info">
-                    <i class="bx bxl-nodejs"></i>
-                    <h4>Backend Development</h4>
-                    <p>Building APIs and server-side applications with Node.js.</p>
-                </div>
-            </div>
+        <article class="service-card tilt-card reveal" data-reveal="up" data-delay="400">
+          <div class="service-icon"><i class='bx bx-bug'></i></div>
+          <h3>بهینه‌سازی و رفع باگ</h3>
+          <p>بهبود سرعت، پایداری و تجربه کاربری پروژه‌های موجود، همراه با رفع مشکلات فنی و بازطراحی لازم.</p>
+          <span class="service-arrow"><i class='bx bx-left-arrow-alt'></i></span>
+        </article>
 
-        </div>
-
+        <article class="service-card tilt-card reveal" data-reveal="up" data-delay="500">
+          <div class="service-icon"><i class='bx bx-support'></i></div>
+          <h3>نگهداری و پشتیبانی</h3>
+          <p>پشتیبانی پس از تحویل، رفع خطا، به‌روزرسانی و توسعه تدریجی پروژه بر اساس بازخورد کاربران.</p>
+          <span class="service-arrow"><i class='bx bx-left-arrow-alt'></i></span>
+        </article>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
+    <section class="section skills" id="skills">
+      <div class="section-heading reveal" data-reveal="down">
+        <span class="eyebrow">مهارت‌های فنی</span>
+        <h2>ابزارهایی که با آن‌ها <span class="gradient-text">محصول می‌سازم</span></h2>
+      </div>
 
-        <h2 class="heading">My Projects</h2>
-
-        <div class="projects-box">
-
-            <div class="project-card" data-link="YOUR_PROJECT_LINK_1">
-                <img src="11.webp" alt="Project 1">
-                <h3>Project One</h3>
-                <p>Short description of your first project.</p>
-                <button class="review-btn">Review Project</button>
-            </div>
-
-            <div class="project-card" data-link="YOUR_PROJECT_LINK_2">
-                <img src="2.webp" alt="Project 2">
-                <h3>Project Two</h3>
-                <p>Short description of your second project.</p>
-                <button class="review-btn">Review Project</button>
-            </div>
-
-            <div class="project-card" data-link="YOUR_PROJECT_LINK_3">
-                <img src="3.webp" alt="Project 3">
-                <h3>Project Three</h3>
-                <p>Short description of your third project.</p>
-                <button class="review-btn">Review Project</button>
-            </div>
-
-            <div class="project-card" data-link="YOUR_PROJECT_LINK_4">
-                <img src="4.webp" alt="Project 4">
-                <h3>Project Four</h3>
-                <p>Short description of your fourth project.</p>
-                <button class="review-btn">Review Project</button>
-            </div>
-
-            <div class="project-card" data-link="YOUR_PROJECT_LINK_5">
-                <img src="5.webp" alt="Project 5">
-                <h3>Project Five</h3>
-                <p>Short description of your fifth project.</p>
-                <button class="review-btn">Review Project</button>
-            </div>
-
-            <div class="project-card" data-link="YOUR_PROJECT_LINK_6">
-                <img src="6.webp" alt="Project 6">
-                <h3>Project Six</h3>
-                <p>Short description of your sixth project.</p>
-                <button class="review-btn">Review Project</button>
-            </div>
-
+      <div class="skills-layout">
+        <div class="skill-column reveal" data-reveal="right">
+          <h3>توسعه موبایل</h3>
+          <div class="skill-item"><div class="skill-head"><span>Flutter</span><strong>95%</strong></div><div class="skill-track"><span style="--skill:95%"></span></div></div>
+          <div class="skill-item"><div class="skill-head"><span>Dart</span><strong>92%</strong></div><div class="skill-track"><span style="--skill:92%"></span></div></div>
+          <div class="skill-item"><div class="skill-head"><span>Firebase</span><strong>85%</strong></div><div class="skill-track"><span style="--skill:85%"></span></div></div>
+          <div class="skill-item"><div class="skill-head"><span>Android / iOS</span><strong>80%</strong></div><div class="skill-track"><span style="--skill:80%"></span></div></div>
         </div>
 
+        <div class="skill-column reveal" data-reveal="left" data-delay="150">
+          <h3>توسعه وب</h3>
+          <div class="skill-item"><div class="skill-head"><span>React</span><strong>90%</strong></div><div class="skill-track"><span style="--skill:90%"></span></div></div>
+          <div class="skill-item"><div class="skill-head"><span>JavaScript</span><strong>88%</strong></div><div class="skill-track"><span style="--skill:88%"></span></div></div>
+          <div class="skill-item"><div class="skill-head"><span>HTML & CSS</span><strong>94%</strong></div><div class="skill-track"><span style="--skill:94%"></span></div></div>
+          <div class="skill-item"><div class="skill-head"><span>Node.js</span><strong>82%</strong></div><div class="skill-track"><span style="--skill:82%"></span></div></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <section class="section projects" id="projects">
+      <div class="section-heading reveal" data-reveal="down">
+        <span class="eyebrow">نمونه‌کارها</span>
+        <h2>پروژه‌هایی که با <span class="gradient-text">علاقه و دقت</span> ساخته شده‌اند</h2>
+        <p>برای هر پروژه، می‌توانی جزئیات، دمو یا لینک گیت‌هاب را بعداً در همین کارت قرار بدهی.</p>
+      </div>
 
-        <h2 class="heading">Contact Me</h2>
+      <div class="projects-grid">
+        <article class="project-card reveal" data-reveal="up" data-delay="0" data-project="1">
+          <div class="project-media media-shell"><div class="skeleton skeleton-image" aria-hidden="true"></div><img class="media-image" src="11.webp" alt="نمونه‌کار ۱" loading="lazy" decoding="async"><span class="project-index">01</span></div>
+          <div class="project-info">
+            <span class="project-tag">وب‌اپلیکیشن</span>
+            <h3>نمونه‌کار شماره ۱</h3>
+            <p>رابط کاربری مدرن و واکنش‌گرا برای یک محصول دیجیتال.</p>
+            <button class="project-link" type="button" data-link="YOUR_PROJECT_LINK_1"><span>مشاهده پروژه</span><i class='bx bx-left-arrow-alt'></i></button>
+          </div>
+        </article>
 
-        <p class="contact-desc">
-            Have a project in mind? Contact me through any platform below.
-        </p>
+        <article class="project-card reveal" data-reveal="up" data-delay="100" data-project="2">
+          <div class="project-media media-shell"><div class="skeleton skeleton-image" aria-hidden="true"></div><img class="media-image" src="2.webp" alt="نمونه‌کار ۲" loading="lazy" decoding="async"><span class="project-index">02</span></div>
+          <div class="project-info">
+            <span class="project-tag">اپلیکیشن موبایل</span>
+            <h3>نمونه‌کار شماره ۲</h3>
+            <p>تجربه کاربری روان برای اپلیکیشن موبایل با Flutter.</p>
+            <button class="project-link" type="button" data-link="YOUR_PROJECT_LINK_2"><span>مشاهده پروژه</span><i class='bx bx-left-arrow-alt'></i></button>
+          </div>
+        </article>
 
-        <form class="contact-form" action="https://formsubmit.co/haroon1234qwer5t@gmail.com" method="POST">
+        <article class="project-card reveal" data-reveal="up" data-delay="200" data-project="3">
+          <div class="project-media media-shell"><div class="skeleton skeleton-image" aria-hidden="true"></div><img class="media-image" src="3.webp" alt="نمونه‌کار ۳" loading="lazy" decoding="async"><span class="project-index">03</span></div>
+          <div class="project-info">
+            <span class="project-tag">طراحی UI/UX</span>
+            <h3>نمونه‌کار شماره ۳</h3>
+            <p>طراحی رابط کاربری تمیز و مدرن برای ایده‌های خلاقانه.</p>
+            <button class="project-link" type="button" data-link="YOUR_PROJECT_LINK_3"><span>مشاهده پروژه</span><i class='bx bx-left-arrow-alt'></i></button>
+          </div>
+        </article>
 
-            <div class="input-group">
-                <input type="text" name="name" placeholder="Your Name" required>
+        <article class="project-card reveal" data-reveal="up" data-delay="0" data-project="4">
+          <div class="project-media media-shell"><div class="skeleton skeleton-image" aria-hidden="true"></div><img class="media-image" src="4.webp" alt="نمونه‌کار ۴" loading="lazy" decoding="async"><span class="project-index">04</span></div>
+          <div class="project-info">
+            <span class="project-tag">وب‌سایت</span>
+            <h3>نمونه‌کار شماره ۴</h3>
+            <p>وب‌سایت ریسپانسیو با تمرکز بر سرعت و خوانایی محتوا.</p>
+            <button class="project-link" type="button" data-link="YOUR_PROJECT_LINK_4"><span>مشاهده پروژه</span><i class='bx bx-left-arrow-alt'></i></button>
+          </div>
+        </article>
 
-                <input type="email" name="email" placeholder="Your Email" required>
-            </div>
+        <article class="project-card reveal" data-reveal="up" data-delay="100" data-project="5">
+          <div class="project-media media-shell"><div class="skeleton skeleton-image" aria-hidden="true"></div><img class="media-image" src="5.webp" alt="نمونه‌کار ۵" loading="lazy" decoding="async"><span class="project-index">05</span></div>
+          <div class="project-info">
+            <span class="project-tag">اپلیکیشن موبایل</span>
+            <h3>نمونه‌کار شماره ۵</h3>
+            <p>ساخت تجربه تعاملی و بصری جذاب برای کاربران موبایل.</p>
+            <button class="project-link" type="button" data-link="YOUR_PROJECT_LINK_5"><span>مشاهده پروژه</span><i class='bx bx-left-arrow-alt'></i></button>
+          </div>
+        </article>
 
-            <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+        <article class="project-card reveal" data-reveal="up" data-delay="200" data-project="6">
+          <div class="project-media media-shell"><div class="skeleton skeleton-image" aria-hidden="true"></div><img class="media-image" src="6.webp" alt="نمونه‌کار ۶" loading="lazy" decoding="async"><span class="project-index">06</span></div>
+          <div class="project-info">
+            <span class="project-tag">محصول دیجیتال</span>
+            <h3>نمونه‌کار شماره ۶</h3>
+            <p>توسعه یک محصول دیجیتال کامل از ایده تا اجرا.</p>
+            <button class="project-link" type="button" data-link="YOUR_PROJECT_LINK_6"><span>مشاهده پروژه</span><i class='bx bx-left-arrow-alt'></i></button>
+          </div>
+        </article>
+      </div>
+    </section>
 
-            <button type="submit" class="btn">Send Message</button>
+    <section class="section contact" id="contact">
+      <div class="contact-container">
+        <div class="contact-copy reveal" data-reveal="right">
+          <span class="eyebrow">تماس با من</span>
+          <h2>بیایید پروژه بعدی شما را <span class="gradient-text">بسازیم</span></h2>
+          <p>چه یک اپلیکیشن موبایل می‌خواهید، چه یک وب‌سایت حرفه‌ای یا بازطراحی محصول فعلی؛ پیام بدهید تا درباره جزئیات و زمان‌بندی صحبت کنیم.</p>
 
+          <div class="contact-links">
+            <a href="https://wa.me/+93708200014?text=سلام%20هارون!%20می‌خواهم%20با%20تو%20همکاری%20کنم." target="_blank" rel="noopener noreferrer"><i class='bx bxl-whatsapp'></i><span>واتساپ</span></a>
+            <a href="https://t.me/@haroon_omar" target="_blank" rel="noopener noreferrer"><i class='bx bxl-telegram'></i><span>تلگرام</span></a>
+            <a href="https://facebook.com/haroon.omar.311" target="_blank" rel="noopener noreferrer"><i class='bx bxl-facebook'></i><span>فیسبوک</span></a>
+            <a href="mailto:haroon1234qwer5t@gmail.com"><i class='bx bx-envelope'></i><span>ایمیل</span></a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" data-reveal="left" data-delay="150" action="https://formsubmit.co/haroon1234qwer5t@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="پیام جدید از وب‌سایت شخصی">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="form-row">
+            <label>
+              <span>نام شما</span>
+              <input type="text" name="name" placeholder="نام و نام خانوادگی" required>
+            </label>
+            <label>
+              <span>ایمیل</span>
+              <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+          </div>
+
+          <label>
+            <span>نوع پروژه</span>
+            <select name="project_type" required>
+              <option value="" disabled selected>انتخاب کنید</option>
+              <option value="mobile">اپلیکیشن موبایل</option>
+              <option value="website">وب‌سایت</option>
+              <option value="webapp">وب‌اپلیکیشن</option>
+              <option value="redesign">بازطراحی یا بهینه‌سازی</option>
+              <option value="other">سایر</option>
+            </select>
+          </label>
+
+          <label>
+            <span>پیام شما</span>
+            <textarea name="message" rows="6" placeholder="درباره پروژه، بودجه تقریبی یا زمان‌بندی دلخواه توضیح دهید..." required></textarea>
+          </label>
+
+          <button class="primary-btn form-submit" type="submit">
+            ارسال پیام
+            <i class='bx bx-send'></i>
+          </button>
         </form>
-
-        <!-- Contact Information -->
-        <div class="contact-info">
-
-            <a href="https://wa.me/+93708200014?text=Hello%20Haroon!%20I%20want%20to%20hire%20you." target="_blank">
-                <i class="bx bxl-whatsapp"></i>
-                WhatsApp
-            </a>
-
-            <a href="https://t.me/@haroon_omar" target="_blank">
-                <i class="bx bxl-telegram"></i>
-                Telegram
-            </a>
-
-            
-            <a href="https://facebook.com/haroon.omar.311" target="_blank">
-                <i class="bx bxl-facebook"></i>
-                Facebook
-            </a>
-
-            <a href="mailto:haroon1234qwer5t@gmail.com">
-                <i class="bx bx-envelope"></i>
-                Email
-            </a>
-
-
-            <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank">
-                <i class="bx bxl-linkedin"></i>
-                LinkedIn
-            </a>
-
-            <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank">
-                <i class="bx bxl-github"></i>
-                GitHub
-            </a>
-
-        </div>
-
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+  <footer class="footer">
+    <p>© <span id="year"></span> هارون عمر — تمامی حقوق محفوظ است.</p>
+    <a href="#home">بازگشت به بالا <i class='bx bx-up-arrow-alt'></i></a>
+  </footer>
 
-        <p>&copy; <span id="year"></span> Haroon Omar. All Rights Reserved.</p>
-
-    </footer>
-
-    <script src="main.js"></script>
-
+  <script src="main.js"></script>
 </body>
 </html>
