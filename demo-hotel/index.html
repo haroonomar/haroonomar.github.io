@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تالار زرین — Zarrin Hall &amp; Hotel | نمونه دمو</title>
+<meta name="description" content="تالار زرین — Zarrin Hall & Hotel, Herat. Demo website / وب‌سایت نمونه دمو">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0908; --coal:#12100d; --panel:#181510; --panel2:#1f1a13;
+  --gold:#d6b15e; --gold2:#f0d48a; --gold3:#9a7a33;
+  --cream:#f7f0dd; --muted:#cbbfa3; --line:rgba(214,177,94,.28);
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Vazirmatn","Poppins",system-ui,sans-serif;background:var(--black);color:var(--cream);line-height:1.8;overflow-x:hidden}
+html[dir="ltr"] body{font-family:"Poppins","Vazirmatn",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+h1,h2,h3{line-height:1.35;font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);text-align:center}
+.eyebrow{text-align:center;color:var(--gold);letter-spacing:.12em;font-weight:700;font-size:.85rem;text-transform:uppercase;margin-bottom:.5rem}
+.sub{text-align:center;color:var(--muted);max-width:680px;margin:.7rem auto 0}
+section{padding:84px 0;position:relative}
+.gold-text{background:linear-gradient(120deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.7rem;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;border:1px solid var(--gold);transition:.25s;font-family:inherit}
+.btn-gold{background:linear-gradient(120deg,var(--gold3),var(--gold),var(--gold2));color:#171205;box-shadow:0 10px 30px rgba(214,177,94,.25)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(214,177,94,.38)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold2);background:rgba(214,177,94,.12);transform:translateY(-2px)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,9,8,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:900;font-size:1.25rem}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,var(--gold3),var(--gold2));display:grid;place-items:center;color:#171205;flex:none;box-shadow:0 8px 22px rgba(214,177,94,.3)}
+.logo small{display:block;font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.08em}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+nav a{color:var(--muted);font-weight:500;font-size:.96rem;transition:.2s}
+nav a:hover{color:var(--gold2)}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+.demo-badge{background:rgba(214,177,94,.14);border:1px solid var(--gold);color:var(--gold2);padding:.28rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.lang-btn{background:transparent;border:1px solid var(--line);color:var(--cream);padding:.45rem 1rem;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:700;transition:.2s}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold2)}
+/* hero */
+.hero{padding:110px 0 90px;text-align:center;background:
+  radial-gradient(700px 380px at 50% -60px,rgba(214,177,94,.28),transparent 65%),
+  radial-gradient(500px 300px at 12% 85%,rgba(154,122,51,.18),transparent 60%),
+  radial-gradient(500px 300px at 88% 80%,rgba(214,177,94,.14),transparent 60%),
+  linear-gradient(180deg,#17130c,var(--black))}
+.hero .demo-badge{display:inline-block;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4.4rem);font-weight:900}
+.hero p{color:var(--muted);max-width:720px;margin:1.2rem auto 0;font-size:clamp(1rem,2.4vw,1.2rem)}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.2rem}
+.hero-ornament{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:3rem;color:var(--gold)}
+.hero-ornament::before,.hero-ornament::after{content:"";height:1px;width:min(160px,28vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+/* stats */
+.stats{padding:0 0 10px;margin-top:-8px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1rem;text-align:center;transition:.25s}
+.stat:hover{transform:translateY(-4px);border-color:var(--gold)}
+.stat b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--gold2)}
+.stat span{color:var(--muted);font-size:.92rem}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem;margin-top:2.6rem}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.card-art{height:170px;position:relative;display:grid;place-items:center;color:rgba(255,244,214,.92)}
+.card-art svg{width:64px;height:64px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.art1{background:radial-gradient(300px 160px at 50% 0,rgba(240,212,138,.55),transparent 65%),linear-gradient(150deg,#4a3712,#191307)}
+.art2{background:radial-gradient(300px 160px at 80% 10%,rgba(240,212,138,.45),transparent 60%),linear-gradient(150deg,#2c2417,#100d08)}
+.art3{background:radial-gradient(300px 160px at 20% 0,rgba(214,177,94,.5),transparent 60%),linear-gradient(150deg,#3a2c12,#14100a)}
+.art4{background:radial-gradient(300px 160px at 50% 100%,rgba(122,160,90,.4),transparent 65%),linear-gradient(150deg,#23301c,#0f120b)}
+.card-body{padding:1.4rem}
+.card-body h3{font-size:1.2rem;margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.96rem}
+.chip{display:inline-block;margin-top:.9rem;font-size:.8rem;color:var(--gold2);border:1px solid var(--line);padding:.2rem .7rem;border-radius:999px;background:rgba(214,177,94,.08)}
+/* services */
+.services{background:linear-gradient(180deg,var(--black),#14110b 50%,var(--black))}
+.svc{text-align:center;padding:2rem 1.3rem;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:var(--radius);transition:.3s}
+.svc:hover{transform:translateY(-5px);border-color:var(--gold);background:rgba(214,177,94,.06)}
+.svc .icon{width:70px;height:70px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(240,212,138,.4),rgba(154,122,51,.15));border:1px solid var(--gold);color:var(--gold2)}
+.svc .icon svg{width:32px;height:32px}
+.svc h3{margin-bottom:.4rem}
+.svc p{color:var(--muted);font-size:.95rem}
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;margin-top:2.6rem}
+.tile{height:230px;border-radius:var(--radius);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:1.1rem;transition:.3s}
+.tile:hover{transform:scale(1.02);border-color:var(--gold)}
+.tile span{position:relative;z-index:2;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72))}
+.t1{background:radial-gradient(340px 200px at 50% -40px,rgba(240,212,138,.7),transparent 65%),linear-gradient(160deg,#54401a,#171106)}
+.t2{background:radial-gradient(280px 180px at 85% 15%,rgba(240,212,138,.5),transparent 60%),linear-gradient(160deg,#33270f,#100c06)}
+.t3{background:radial-gradient(280px 200px at 15% 90%,rgba(214,177,94,.45),transparent 60%),linear-gradient(200deg,#3d2f16,#120e07)}
+.t4{background:radial-gradient(300px 190px at 50% 110%,rgba(130,165,95,.45),transparent 65%),linear-gradient(160deg,#27351f,#0d110a)}
+.t5{background:radial-gradient(260px 170px at 50% 0,rgba(255,230,170,.55),transparent 60%),linear-gradient(160deg,#46350f,#150f06)}
+.t6{background:radial-gradient(300px 200px at 90% 90%,rgba(214,177,94,.5),transparent 60%),linear-gradient(200deg,#2e2513,#0f0c07)}
+/* booking */
+.booking{background:radial-gradient(700px 360px at 50% 0,rgba(214,177,94,.16),transparent 65%),linear-gradient(180deg,var(--black),#161209)}
+form{max-width:760px;margin:2.6rem auto 0;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.94rem;color:var(--cream)}
+input,select{background:#0e0c09;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;color:var(--cream);font-family:inherit;font-size:1rem;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,177,94,.18)}
+input::placeholder{color:#8d8069}
+form .btn{grid-column:1/-1;justify-content:center}
+.success{display:none;grid-column:1/-1;background:rgba(90,160,90,.14);border:1px solid #6fae6f;color:#cdeccd;border-radius:12px;padding:1rem;text-align:center;font-weight:600}
+.success.show{display:block}
+/* contact / footer */
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.6rem}
+.contact-card{text-align:center;padding:1.8rem 1.2rem;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.025)}
+.contact-card .icon{width:58px;height:58px;margin:0 auto .8rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);background:rgba(214,177,94,.08)}
+.contact-card .icon svg{width:26px;height:26px}
+.contact-card p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:2.4rem 0;text-align:center;color:var(--muted);background:#0c0a08}
+footer .demo-note{color:var(--gold2);font-weight:600;margin-bottom:.5rem}
+footer a{color:var(--gold2);font-weight:700}
+footer a:hover{text-decoration:underline}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:820px){
+  nav{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  form{grid-template-columns:1fr;padding:1.4rem}
+  section{padding:60px 0}
+  .hero{padding:76px 0 64px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>
+      </span>
+      <span><span data-i18n="brand">تالار زرین</span><small data-i18n="brandSub">ZARRIN HALL &amp; HOTEL</small></span>
+    </a>
+    <nav>
+      <a href="#halls" data-i18n="navHalls">سالن‌ها</a>
+      <a href="#services" data-i18n="navServices">خدمات</a>
+      <a href="#gallery" data-i18n="navGallery">گالری</a>
+      <a href="#booking" data-i18n="navBooking">رزرو</a>
+      <a href="#contact" data-i18n="navContact">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <span class="demo-badge" data-i18n="demoBadge">نمونه دمو</span>
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap reveal visible">
+      <span class="demo-badge" data-i18n="demoBadgeHero">نمونه دمو — وب‌سایت نمایشی</span>
+      <h1><span data-i18n="heroTitle1">جشن شما،</span> <span class="gold-text" data-i18n="heroTitle2">درخشان مثل زرین</span></h1>
+      <p data-i18n="heroSub">تالار زرین در هرات — تالار لوکس عروسی و محافل همراه با هوتل، برای شبی که تا همیشه در خاطره‌ها می‌ماند.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#booking" data-i18n="ctaBook">رزرو تالار</a>
+        <a class="btn btn-ghost" href="#halls" data-i18n="ctaHalls">مشاهده سالن‌ها</a>
+      </div>
+      <div class="hero-ornament" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><b data-i18n="stat1n">تا ۱۰۰۰</b><span data-i18n="stat1">مهمان در تالار بزرگ (دمو)</span></div>
+      <div class="stat reveal"><b data-i18n="stat2n">۴</b><span data-i18n="stat2">فضای جشن و اقامت (دمو)</span></div>
+      <div class="stat reveal"><b data-i18n="stat3n">۷ روز</b><span data-i18n="stat3">در هفته پذیرای شما (دمو)</span></div>
+      <div class="stat reveal"><b data-i18n="stat4n">هرات</b><span data-i18n="stat4">افغانستان</span></div>
+    </div>
+  </section>
+
+  <section id="halls">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="hallsEyebrow">فضاهای ما</p>
+      <h2 class="reveal" data-i18n="hallsTitle">سالن‌ها و اتاق‌ها</h2>
+      <p class="sub reveal" data-i18n="hallsSub">برای هر جشن و هر سلیقه، فضایی شایسته در تالار زرین آماده است.</p>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-art art1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2 21h20"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/><circle cx="12" cy="8" r="1.6"/></svg></div>
+          <div class="card-body">
+            <h3 data-i18n="hall1t">تالار بزرگ عروسی</h3>
+            <p data-i18n="hall1d">سالن باشکوه با سقف بلند، لوسترهای طلایی و صحنه‌ی مجلل برای بزرگ‌ترین شب زندگی‌تان.</p>
+            <span class="chip" data-i18n="hall1c">تا ۱۰۰۰ مهمان (دمو)</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-art art2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6L19 8.3l-3.5 3.4.8 4.9L12 14.3l-4.3 2.3.8-4.9L5 8.3l4.8-.7z"/><path d="M4 21h16"/></svg></div>
+          <div class="card-body">
+            <h3 data-i18n="hall2t">سالن VIP</h3>
+            <p data-i18n="hall2d">فضای خصوصی و آرام برای محافل خانوادگی، عقد و مهمانی‌های خاص با پذیرایی اختصاصی.</p>
+            <span class="chip" data-i18n="hall2c">محافل خصوصی (دمو)</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-art art3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M3 21v-3M21 21v-3"/><circle cx="7.5" cy="8" r="2"/></svg></div>
+          <div class="card-body">
+            <h3 data-i18n="hall3t">اتاق‌های هوتل</h3>
+            <p data-i18n="hall3d">اتاق‌های راحت و تمیز برای مهمانان شما؛ بعد از جشن، استراحت در همان‌جا.</p>
+            <span class="chip" data-i18n="hall3c">اقامت مهمانان (دمو)</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-art art4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 13c0-4-3-7-8-7 0 5 3 8 8 7z"/></svg></div>
+          <div class="card-body">
+            <h3 data-i18n="hall4t">باغ و فضای باز</h3>
+            <p data-i18n="hall4d">باغ سبز و دل‌نشین برای عکس‌های یادگاری، پذیرایی عصرانه و جشن در هوای آزاد.</p>
+            <span class="chip" data-i18n="hall4c">فضای باز (دمو)</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="svcEyebrow">همه‌چیز در یک‌جا</p>
+      <h2 class="reveal" data-i18n="svcTitle">خدمات ما</h2>
+      <p class="sub reveal" data-i18n="svcSub">از پذیرایی تا نورپردازی، تیم زرین کنار شماست تا بدون دغدغه جشن بگیرید.</p>
+      <div class="grid">
+        <div class="svc reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V8"/><circle cx="12" cy="6.5" r="1.2"/><path d="M3 21h18"/></svg></div>
+          <h3 data-i18n="svc1t">پذیرایی</h3>
+          <p data-i18n="svc1d">غذاهای لذیذ افغانی و بین‌المللی با سرویس حرفه‌ای برای مهمانان شما.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"/><path d="M12 6c-1-2.5.5-4.5 3-5 .3 2.7-1 4.5-3 5z"/><path d="M12 12v9"/><path d="M8 21h8"/></svg></div>
+          <h3 data-i18n="svc2t">دیکور</h3>
+          <p data-i18n="svc2d">گل‌آرایی و دیزاین صحنه و میزها مطابق سلیقه و تم جشن شما.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+          <h3 data-i18n="svc3t">موسیقی و نورپردازی</h3>
+          <p data-i18n="svc3d">سیستم صوتی و نورپردازی حرفه‌ای برای فضایی پرشور و خاطره‌ساز.</p>
+        </div>
+        <div class="svc reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-6A2 2 0 0 1 8.4 8.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v4h-2.5v-1.5h-9V20H4z"/><circle cx="7.5" cy="13.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/></svg></div>
+          <h3 data-i18n="svc4t">پارکینگ</h3>
+          <p data-i18n="svc4d">پارکینگ وسیع و امن برای موترهای مهمانان، نزدیک ورودی تالار.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="galEyebrow">نگاهی به زرین</p>
+      <h2 class="reveal" data-i18n="galTitle">گالری</h2>
+      <p class="sub reveal" data-i18n="galSub">تصاویر نمایشی (دمو) — در وب‌سایت اصلی، عکس‌های واقعی تالار شما قرار می‌گیرد.</p>
+      <div class="gallery-grid">
+        <div class="tile t1 reveal"><span data-i18n="gal1">صحنه‌ی عروسی</span></div>
+        <div class="tile t2 reveal"><span data-i18n="gal2">سالن VIP</span></div>
+        <div class="tile t3 reveal"><span data-i18n="gal3">میز پذیرایی</span></div>
+        <div class="tile t4 reveal"><span data-i18n="gal4">باغ تالار</span></div>
+        <div class="tile t5 reveal"><span data-i18n="gal5">لوستر طلایی</span></div>
+        <div class="tile t6 reveal"><span data-i18n="gal6">اتاق هوتل</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="booking">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="bookEyebrow">تاریخ جشن‌تان را نگه دارید</p>
+      <h2 class="reveal" data-i18n="bookTitle">رزرو تالار</h2>
+      <p class="sub reveal" data-i18n="bookSub">فرم را پر کنید؛ این فرم نمایشی است و چیزی ارسال نمی‌شود.</p>
+      <form id="bookingForm" class="reveal" novalidate>
+        <div class="field">
+          <label for="fName" data-i18n="fName">نام و نام خانوادگی</label>
+          <input id="fName" type="text" required data-i18n-ph="fNamePh" placeholder="مثلاً احمد محمدی">
+        </div>
+        <div class="field">
+          <label for="fPhone" data-i18n="fPhone">شماره تماس</label>
+          <input id="fPhone" type="tel" required data-i18n-ph="fPhonePh" placeholder="شماره موبایل شما">
+        </div>
+        <div class="field">
+          <label for="fType" data-i18n="fType">نوع محفل</label>
+          <select id="fType">
+            <option data-i18n="optWedding">عروسی</option>
+            <option data-i18n="optEngagement">نامزدی / عقد</option>
+            <option data-i18n="optBirthday">تولد</option>
+            <option data-i18n="optConference">کنفرانس / جلسه</option>
+            <option data-i18n="optOther">سایر</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fDate" data-i18n="fDate">تاریخ محفل</label>
+          <input id="fDate" type="date">
+        </div>
+        <div class="field full">
+          <label for="fGuests" data-i18n="fGuests">تعداد مهمانان</label>
+          <input id="fGuests" type="number" min="1" data-i18n-ph="fGuestsPh" placeholder="مثلاً ۳۰۰">
+        </div>
+        <div class="success" id="formSuccess" role="status" data-i18n="formSuccess">تشکر! درخواست رزرو شما ثبت شد (دمو — چیزی ارسال نشد).</div>
+        <button class="btn btn-gold" type="submit" data-i18n="fSubmit">ثبت درخواست رزرو</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="contactEyebrow">در تماس باشیم</p>
+      <h2 class="reveal" data-i18n="contactTitle">تماس بگیرید</h2>
+      <p class="sub reveal" data-i18n="contactSub">برای بازدید از تالار و مشاوره‌ی رایگان، با ما در تماس شوید. (اطلاعات تماس در نسخه‌ی اصلی قرار می‌گیرد.)</p>
+      <div class="contact-cards">
+        <div class="contact-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3 data-i18n="cLocT">موقعیت</h3>
+          <p data-i18n="cLocD">هرات، افغانستان</p>
+        </div>
+        <div class="contact-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <h3 data-i18n="cPhoneT">تلفن</h3>
+          <p data-i18n="cPhoneD">شماره تماس در نسخه‌ی اصلی</p>
+        </div>
+        <div class="contact-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <h3 data-i18n="cHoursT">ساعات کاری</h3>
+          <p data-i18n="cHoursD">هر روز برای بازدید و رزرو (دمو)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="demo-note" data-i18n="footerDemo">این وب‌سایت یک نمونه دمو است و اطلاعات آن نمایشی می‌باشد.</p>
+    <p><span data-i18n="footerBrand">تالار زرین — هرات، افغانستان</span></p>
+    <p><a href="https://haroonomar.github.io/" target="_blank" rel="noopener" data-i18n="footerBuilt">ساخته‌شده توسط هارون عمر</a></p>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  fa: {
+    title: "تالار زرین — Zarrin Hall & Hotel | نمونه دمو",
+    brand: "تالار زرین", brandSub: "ZARRIN HALL & HOTEL",
+    navHalls: "سالن‌ها", navServices: "خدمات", navGallery: "گالری", navBooking: "رزرو", navContact: "تماس",
+    demoBadge: "نمونه دمو", demoBadgeHero: "نمونه دمو — وب‌سایت نمایشی",
+    heroTitle1: "جشن شما،", heroTitle2: "درخشان مثل زرین",
+    heroSub: "تالار زرین در هرات — تالار لوکس عروسی و محافل همراه با هوتل، برای شبی که تا همیشه در خاطره‌ها می‌ماند.",
+    ctaBook: "رزرو تالار", ctaHalls: "مشاهده سالن‌ها",
+    stat1n: "تا ۱۰۰۰", stat1: "مهمان در تالار بزرگ (دمو)",
+    stat2n: "۴", stat2: "فضای جشن و اقامت (دمو)",
+    stat3n: "۷ روز", stat3: "در هفته پذیرای شما (دمو)",
+    stat4n: "هرات", stat4: "افغانستان",
+    hallsEyebrow: "فضاهای ما", hallsTitle: "سالن‌ها و اتاق‌ها",
+    hallsSub: "برای هر جشن و هر سلیقه، فضایی شایسته در تالار زرین آماده است.",
+    hall1t: "تالار بزرگ عروسی", hall1d: "سالن باشکوه با سقف بلند، لوسترهای طلایی و صحنه‌ی مجلل برای بزرگ‌ترین شب زندگی‌تان.", hall1c: "تا ۱۰۰۰ مهمان (دمو)",
+    hall2t: "سالن VIP", hall2d: "فضای خصوصی و آرام برای محافل خانوادگی، عقد و مهمانی‌های خاص با پذیرایی اختصاصی.", hall2c: "محافل خصوصی (دمو)",
+    hall3t: "اتاق‌های هوتل", hall3d: "اتاق‌های راحت و تمیز برای مهمانان شما؛ بعد از جشن، استراحت در همان‌جا.", hall3c: "اقامت مهمانان (دمو)",
+    hall4t: "باغ و فضای باز", hall4d: "باغ سبز و دل‌نشین برای عکس‌های یادگاری، پذیرایی عصرانه و جشن در هوای آزاد.", hall4c: "فضای باز (دمو)",
+    svcEyebrow: "همه‌چیز در یک‌جا", svcTitle: "خدمات ما",
+    svcSub: "از پذیرایی تا نورپردازی، تیم زرین کنار شماست تا بدون دغدغه جشن بگیرید.",
+    svc1t: "پذیرایی", svc1d: "غذاهای لذیذ افغانی و بین‌المللی با سرویس حرفه‌ای برای مهمانان شما.",
+    svc2t: "دیکور", svc2d: "گل‌آرایی و دیزاین صحنه و میزها مطابق سلیقه و تم جشن شما.",
+    svc3t: "موسیقی و نورپردازی", svc3d: "سیستم صوتی و نورپردازی حرفه‌ای برای فضایی پرشور و خاطره‌ساز.",
+    svc4t: "پارکینگ", svc4d: "پارکینگ وسیع و امن برای موترهای مهمانان، نزدیک ورودی تالار.",
+    galEyebrow: "نگاهی به زرین", galTitle: "گالری",
+    galSub: "تصاویر نمایشی (دمو) — در وب‌سایت اصلی، عکس‌های واقعی تالار شما قرار می‌گیرد.",
+    gal1: "صحنه‌ی عروسی", gal2: "سالن VIP", gal3: "میز پذیرایی", gal4: "باغ تالار", gal5: "لوستر طلایی", gal6: "اتاق هوتل",
+    bookEyebrow: "تاریخ جشن‌تان را نگه دارید", bookTitle: "رزرو تالار",
+    bookSub: "فرم را پر کنید؛ این فرم نمایشی است و چیزی ارسال نمی‌شود.",
+    fName: "نام و نام خانوادگی", fNamePh: "مثلاً احمد محمدی",
+    fPhone: "شماره تماس", fPhonePh: "شماره موبایل شما",
+    fType: "نوع محفل", optWedding: "عروسی", optEngagement: "نامزدی / عقد", optBirthday: "تولد", optConference: "کنفرانس / جلسه", optOther: "سایر",
+    fDate: "تاریخ محفل", fGuests: "تعداد مهمانان", fGuestsPh: "مثلاً ۳۰۰",
+    formSuccess: "تشکر! درخواست رزرو شما ثبت شد (دمو — چیزی ارسال نشد).",
+    fSubmit: "ثبت درخواست رزرو",
+    contactEyebrow: "در تماس باشیم", contactTitle: "تماس بگیرید",
+    contactSub: "برای بازدید از تالار و مشاوره‌ی رایگان، با ما در تماس شوید. (اطلاعات تماس در نسخه‌ی اصلی قرار می‌گیرد.)",
+    cLocT: "موقعیت", cLocD: "هرات، افغانستان",
+    cPhoneT: "تلفن", cPhoneD: "شماره تماس در نسخه‌ی اصلی",
+    cHoursT: "ساعات کاری", cHoursD: "هر روز برای بازدید و رزرو (دمو)",
+    footerDemo: "این وب‌سایت یک نمونه دمو است و اطلاعات آن نمایشی می‌باشد.",
+    footerBrand: "تالار زرین — هرات، افغانستان",
+    footerBuilt: "ساخته‌شده توسط هارون عمر"
+  },
+  en: {
+    title: "Zarrin Hall & Hotel — تالار زرین | Demo",
+    brand: "Zarrin Hall", brandSub: "تالار زرین • HERAT",
+    navHalls: "Halls", navServices: "Services", navGallery: "Gallery", navBooking: "Booking", navContact: "Contact",
+    demoBadge: "Demo", demoBadgeHero: "Demo — sample website",
+    heroTitle1: "Your celebration,", heroTitle2: "shining like gold",
+    heroSub: "Zarrin Hall in Herat — a luxury wedding & events hall with hotel rooms, for a night that stays in memory forever.",
+    ctaBook: "Book the hall", ctaHalls: "View halls",
+    stat1n: "Up to 1000", stat1: "guests in the grand hall (demo)",
+    stat2n: "4", stat2: "celebration & stay spaces (demo)",
+    stat3n: "7 days", stat3: "a week, welcoming you (demo)",
+    stat4n: "Herat", stat4: "Afghanistan",
+    hallsEyebrow: "Our spaces", hallsTitle: "Halls & Rooms",
+    hallsSub: "For every celebration and every taste, a worthy space awaits at Zarrin Hall.",
+    hall1t: "Grand Wedding Hall", hall1d: "A majestic hall with high ceilings, golden chandeliers and a splendid stage for the biggest night of your life.", hall1c: "Up to 1000 guests (demo)",
+    hall2t: "VIP Hall", hall2d: "A private, calm space for family gatherings, engagements and special parties with dedicated catering.", hall2c: "Private events (demo)",
+    hall3t: "Hotel Rooms", hall3d: "Comfortable, clean rooms for your guests — rest right here after the celebration.", hall3c: "Guest stay (demo)",
+    hall4t: "Garden & Open Air", hall4d: "A green, pleasant garden for memorable photos, afternoon receptions and open-air celebrations.", hall4c: "Open air (demo)",
+    svcEyebrow: "Everything in one place", svcTitle: "Our Services",
+    svcSub: "From catering to lighting, the Zarrin team is beside you so you can celebrate worry-free.",
+    svc1t: "Catering", svc1d: "Delicious Afghan and international dishes with professional service for your guests.",
+    svc2t: "Décor", svc2d: "Floral arrangements and stage & table design matched to your taste and theme.",
+    svc3t: "Music & Lighting", svc3d: "Professional sound and lighting for a lively, unforgettable atmosphere.",
+    svc4t: "Parking", svc4d: "A spacious, secure car park for your guests, close to the hall entrance.",
+    galEyebrow: "A look at Zarrin", galTitle: "Gallery",
+    galSub: "Illustrative visuals (demo) — on the real website, your hall's actual photos will appear here.",
+    gal1: "Wedding stage", gal2: "VIP hall", gal3: "Reception table", gal4: "Hall garden", gal5: "Golden chandelier", gal6: "Hotel room",
+    bookEyebrow: "Save your celebration date", bookTitle: "Book the Hall",
+    bookSub: "Fill in the form; this is a demo form and nothing is sent.",
+    fName: "Full name", fNamePh: "e.g. Ahmad Mohammadi",
+    fPhone: "Phone number", fPhonePh: "Your mobile number",
+    fType: "Event type", optWedding: "Wedding", optEngagement: "Engagement", optBirthday: "Birthday", optConference: "Conference / Meeting", optOther: "Other",
+    fDate: "Event date", fGuests: "Number of guests", fGuestsPh: "e.g. 300",
+    formSuccess: "Thank you! Your booking request was recorded (demo — nothing was sent).",
+    fSubmit: "Submit booking request",
+    contactEyebrow: "Stay in touch", contactTitle: "Contact us",
+    contactSub: "Contact us to visit the hall and get a free consultation. (Contact details will appear on the real website.)",
+    cLocT: "Location", cLocD: "Herat, Afghanistan",
+    cPhoneT: "Phone", cPhoneD: "Phone number on the real website",
+    cHoursT: "Opening hours", cHoursD: "Every day for visits & bookings (demo)",
+    footerDemo: "This website is a demo and its information is illustrative.",
+    footerBrand: "Zarrin Hall — Herat, Afghanistan",
+    footerBuilt: "Built by Haroon Omar"
+  }
+};
+
+let lang = "fa";
+const toggleBtn = document.getElementById("langToggle");
+
+function setLang(next) {
+  lang = next;
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.title = dict.title;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const key = el.getAttribute("data-i18n-ph");
+    if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+  });
+  toggleBtn.textContent = lang === "fa" ? "English" : "فارسی";
+}
+
+toggleBtn.addEventListener("click", () => setLang(lang === "fa" ? "en" : "fa"));
+setLang("fa");
+
+document.getElementById("bookingForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("formSuccess").classList.add("show");
+  this.reset();
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

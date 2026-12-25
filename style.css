@@ -1605,3 +1605,7 @@ main{
     filter:none;
   }
 }
+
+.project-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.project-cover i{font-size:7rem;color:rgba(255,255,255,.92);text-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.project-card:hover .project-cover i{transform:scale(1.12) rotate(-3deg)}
