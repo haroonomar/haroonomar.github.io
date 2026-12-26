@@ -19,16 +19,19 @@
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--black);color:var(--cream);font-family:var(--sans);line-height:1.9;overflow-x:hidden}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;overflow-x:clip;max-width:100%}
+body{background:var(--black);color:var(--cream);font-family:var(--sans);line-height:1.9;overflow-x:hidden;overflow-x:clip;max-width:100%}
+h1,h2,h3,p,li,a,span,button,label{overflow-wrap:break-word}
+.cards>*,.svc-grid>*,.stats>*,.about-grid>*,.book-grid>*,.f-row>*{min-width:0}
+img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--gold);color:#000}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0a0906}::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),#7a5f22);border-radius:6px}
 .latin{font-family:var(--serif);letter-spacing:.04em}
 [lang="en"] h1,[lang="en"] h2,[lang="en"] h3{font-family:var(--serif)}
 .wrap{width:min(1200px,92%);margin-inline:auto}
-section{position:relative;padding:110px 0}
+section{position:relative;padding:110px 0;overflow-x:hidden;overflow-x:clip}
+footer{overflow-x:hidden;overflow-x:clip}
 
 /* ---------- demo badge ---------- */
 .demo-badge{position:fixed;bottom:18px;inset-inline-start:18px;z-index:200;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171204;font-weight:900;font-size:.82rem;padding:.35rem 1.1rem;border-radius:999px;box-shadow:0 8px 28px rgba(201,162,75,.45);letter-spacing:.02em}
@@ -59,12 +62,12 @@ nav.shrunk .nav-in{padding:10px 0}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 42%,rgba(7,6,5,.18),rgba(7,6,5,.78) 72%),linear-gradient(180deg,rgba(7,6,5,.72),transparent 30%,transparent 55%,var(--black) 98%)}
 .hero-in{position:relative;z-index:3;width:min(920px,92%)}
-.hero-eyebrow{letter-spacing:.45em;text-transform:uppercase;font-family:var(--serif);color:var(--gold2);font-size:.8rem;animation:fadeDown 1.1s var(--ease) both .2s}
-.hero h1{font-size:clamp(2.9rem,9vw,6.2rem);font-weight:900;line-height:1.25;margin:.4rem 0 .2rem;background:linear-gradient(115deg,#fff6dd 5%,var(--gold3) 30%,var(--gold) 52%,#fff0c4 72%,var(--gold2));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite,heroReveal 1.4s var(--ease) both .35s}
+.hero-eyebrow{letter-spacing:.34em;padding-inline:10px;line-height:1.9;text-transform:uppercase;font-family:var(--serif);color:var(--gold2);font-size:.8rem;animation:fadeDown 1.1s var(--ease) both .2s}
+.hero h1{font-size:clamp(2.35rem,10.5vw,6.2rem);text-wrap:balance;padding-inline:6px;font-weight:900;line-height:1.25;margin:.4rem 0 .2rem;background:linear-gradient(115deg,#fff6dd 5%,var(--gold3) 30%,var(--gold) 52%,#fff0c4 72%,var(--gold2));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite,heroReveal 1.4s var(--ease) both .35s}
 @keyframes shine{to{background-position:220% center}}
 @keyframes heroReveal{from{opacity:0;transform:translateY(46px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
-.hero-sub{font-size:clamp(1.05rem,2.6vw,1.4rem);color:#eadfc6;max-width:640px;margin:0 auto;animation:heroReveal 1.3s var(--ease) both .65s}
+.hero-sub{font-size:clamp(1rem,4.4vw,1.4rem);padding-inline:8px;text-wrap:balance;color:#eadfc6;max-width:640px;margin:0 auto;animation:heroReveal 1.3s var(--ease) both .65s}
 .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto;animation:heroReveal 1.3s var(--ease) both .85s}
 .ornament .bar{height:1px;width:0;background:linear-gradient(90deg,transparent,var(--gold));animation:barGrow 1.6s var(--ease) forwards 1s}
 .ornament .bar:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
@@ -80,7 +83,7 @@ nav.shrunk .nav-in{padding:10px 0}
 .particles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .particles i{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--gold3),rgba(201,162,75,0) 70%);opacity:0;animation:floatUp linear infinite}
 @keyframes floatUp{0%{transform:translateY(20px);opacity:0}12%{opacity:.85}85%{opacity:.5}100%{transform:translateY(-105vh);opacity:0}}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:2;pointer-events:none;background:rgba(201,162,75,.22)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:2;pointer-events:none;background:rgba(201,162,75,.22);max-width:62vw;max-height:62vw}
 .scroll-hint{position:absolute;bottom:26px;inset-inline:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gold2);font-size:.75rem;letter-spacing:.3em}
 .scroll-hint .mouse{width:24px;height:40px;border:1.5px solid var(--gold);border-radius:14px;position:relative}
 .scroll-hint .mouse::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--gold2);animation:wheel 1.9s ease-in-out infinite}
@@ -89,7 +92,7 @@ nav.shrunk .nav-in{padding:10px 0}
 /* ---------- headings / reveal ---------- */
 .sec-head{text-align:center;max-width:720px;margin:0 auto 58px}
 .sec-head .eyebrow{letter-spacing:.4em;text-transform:uppercase;font-family:var(--serif);color:var(--gold);font-size:.75rem}
-.sec-head h2{font-size:clamp(2rem,5.4vw,3.1rem);font-weight:900;line-height:1.35;background:linear-gradient(120deg,var(--cream),var(--gold3) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head h2{font-size:clamp(1.72rem,6.4vw,3.1rem);text-wrap:balance;font-weight:900;line-height:1.35;background:linear-gradient(120deg,var(--cream),var(--gold3) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sec-head p{color:var(--muted)}
 .underline{width:120px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold2),transparent);position:relative;overflow:visible}
 .underline::after{content:"";position:absolute;top:-4px;left:50%;width:10px;height:10px;margin-left:-5px;background:var(--gold2);transform:rotate(45deg)}
@@ -105,6 +108,37 @@ nav.shrunk .nav-in{padding:10px 0}
 .gold-frame::before{top:-1px;inset-inline-start:-1px;border-top:2px solid var(--gold2);border-inline-start:2px solid var(--gold2)}
 .gold-frame::after{bottom:-1px;inset-inline-end:-1px;border-bottom:2px solid var(--gold2);border-inline-end:2px solid var(--gold2)}
 .gold-frame:hover::before,.gold-frame:hover::after{width:44px;height:44px}
+
+
+/* ---------- rotating circular menu (hero, secondary) ---------- */
+.wheel-wrap{margin:38px auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;animation:heroReveal 1.3s var(--ease) both 1.25s}
+.wheel{--wheel:236px;--chip:68px;--r:calc(var(--wheel)/2 - var(--chip)/2 + 4px);position:relative;width:var(--wheel);height:var(--wheel);flex:none;animation:wheelSpin 42s linear infinite}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+@keyframes wheelSpinRev{to{transform:rotate(-360deg)}}
+.wheel::before,.wheel::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.wheel::before{inset:calc(var(--chip)/2 - 6px);border:1px dashed rgba(201,162,75,.5)}
+.wheel::after{inset:calc(var(--wheel)/2 - 44px);border:1px solid rgba(201,162,75,.35);background:radial-gradient(circle,rgba(201,162,75,.14),rgba(7,6,5,.25) 72%)}
+.wheel-item{position:absolute;left:50%;top:50%;width:var(--chip);height:var(--chip);margin:calc(var(--chip)/-2) 0 0 calc(var(--chip)/-2);transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1));z-index:2}
+.wheel-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;border-radius:50%;border:1px solid var(--gold);background:rgba(13,11,8,.82);backdrop-filter:blur(6px);color:var(--gold3);box-shadow:0 8px 22px rgba(0,0,0,.5);animation:wheelSpinRev 42s linear infinite;transition:background .3s,color .3s,box-shadow .3s}
+.wheel-chip svg{width:19px;height:19px;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wheel-chip b{font-size:.66rem;font-weight:800;line-height:1.25;padding:0 4px;text-align:center}
+.wheel-item:hover .wheel-chip,.wheel-item:focus-visible .wheel-chip{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;box-shadow:0 0 26px rgba(201,162,75,.65)}
+.wheel-item:hover .wheel-chip svg,.wheel-item:focus-visible .wheel-chip svg{stroke:#1a1204}
+.wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;text-align:center;pointer-events:none;animation:wheelCenterRev 42s linear infinite}
+@keyframes wheelCenterRev{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.wheel-center .diamond{width:13px;height:13px;margin:0 auto 5px;background:var(--gold2);transform:rotate(45deg);box-shadow:0 0 16px var(--gold)}
+.wheel-center span{display:block;font-size:.72rem;font-weight:800;color:var(--gold3);letter-spacing:.06em}
+.wheel-wrap:hover .wheel,.wheel-wrap:focus-within .wheel,.wheel-wrap:active .wheel,
+.wheel-wrap:hover .wheel-chip,.wheel-wrap:focus-within .wheel-chip,.wheel-wrap:active .wheel-chip,.wheel-wrap:hover .wheel-center,.wheel-wrap:focus-within .wheel-center,.wheel-wrap:active .wheel-center{animation-play-state:paused}
+.wheel-hint{font-size:.8rem;color:var(--muted)}
+/* rotating gold seal over about image */
+.seal{position:absolute;top:14px;inset-inline-start:14px;z-index:5;width:118px;height:118px;border-radius:50%;background:rgba(7,6,5,.62);backdrop-filter:blur(5px);border:1px solid rgba(201,162,75,.45);display:grid;place-items:center;pointer-events:none}
+.seal svg{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);animation:wheelSpin 30s linear infinite}
+.seal text{fill:var(--gold2);font-family:var(--serif);font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase}
+.seal .seal-core{width:15px;height:15px;background:var(--gold2);transform:rotate(45deg);box-shadow:0 0 18px var(--gold)}
+/* slow rotating dashed ring on service icons */
+.svc .icon{position:relative}
+.svc .icon::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(201,162,75,.45);animation:wheelSpin 26s linear infinite;pointer-events:none}
 
 /* ---------- marquee ---------- */
 .marquee{border-block:1px solid var(--line);background:linear-gradient(90deg,#0a0805,#171208,#0a0805);overflow:hidden;padding:16px 0;direction:ltr}
@@ -201,7 +235,7 @@ form{padding:40px 36px;position:relative}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{margin-bottom:18px}
 .field label{display:block;font-size:.9rem;color:var(--gold2);font-weight:700;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;background:rgba(7,6,5,.65);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:.8rem 1rem;font-family:var(--sans);font-size:1rem;transition:.3s;color-scheme:dark}
+.field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0;background:rgba(7,6,5,.65);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:.8rem 1rem;font-family:var(--sans);font-size:1rem;transition:.3s;color-scheme:dark}
 .field textarea{resize:vertical;min-height:96px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,162,75,.18),0 0 22px rgba(201,162,75,.18)}
 form .btn{width:100%}
@@ -243,7 +277,55 @@ footer p{color:var(--muted);font-size:.93rem;max-width:560px;margin:0 auto}
   .about-img .main{height:380px}.stats{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
-  section{padding:76px 0}
+  section{padding:64px 0}
+  .wrap{width:92%}
+  .hero{padding:116px 0 72px;min-height:auto}
+  .hero-eyebrow{letter-spacing:.2em;font-size:.68rem}
+  .sec-head{margin-bottom:38px;padding-inline:2px}
+  .sec-head .eyebrow{letter-spacing:.24em;font-size:.68rem}
+  .sec-head p{font-size:.95rem;line-height:1.85}
+  .hero-cta{gap:.7rem}
+  .btn{padding:.8rem 1.7rem;font-size:.97rem;max-width:88vw}
+  .ornament{margin:20px auto}
+  .scroll-hint{display:none}
+  .wheel-wrap{margin-top:30px}
+  .wheel{--wheel:min(212px,78vw);--chip:60px}
+  .wheel-chip b{font-size:.6rem}
+  .wheel-chip svg{width:17px;height:17px}
+  .seal{width:92px;height:92px;top:10px;inset-inline-start:10px}
+  .demo-badge{font-size:.72rem;padding:.22rem .8rem;bottom:12px;inset-inline-start:12px}
+  .nav-in{padding:14px 0}
+  nav.shrunk .nav-in{padding:8px 0}
+  .brand{gap:.6rem;min-width:0}
+  .brand-mark{width:38px;height:38px}
+  .brand b{font-size:1.12rem;white-space:nowrap}
+  .burger{width:42px;height:42px;flex:none}
+  .reveal-l,.reveal-r{transform:translateY(36px)}
+  .about-grid{gap:64px}
+  .about-img .main{height:300px}
+  .about-img .small{height:148px;width:48%;bottom:-26px}
+  .about-txt h2{font-size:1.62rem}
+  .about-txt p,.about-feats li{font-size:.96rem}
+  .stats{margin-top:64px;gap:14px}
+  .stat{padding:26px 8px}
+  .stat .num{font-size:2rem}
+  .stat .lbl{font-size:.86rem}
+  .cards{gap:22px}
+  .hall-media{height:208px}
+  .hall-body{padding:22px 18px 24px}
+  .hall-body h3{font-size:1.28rem}
+  .svc-grid{gap:18px}
+  .svc{padding:32px 18px}
+  .gallery{padding:8px 4vw 22px;gap:16px}
+  .g-item{flex-basis:min(420px,84vw);height:238px}
+  .book-grid{gap:26px}
+  .book-img{min-height:300px}
+  .book-img .cap{inset-inline:18px;bottom:18px}
+  .book-img .cap h3{font-size:1.32rem}
+  .foot-links{gap:12px 20px}
+  footer{padding:48px 0 88px}
+  .marquee span{padding:0 16px;font-size:.76rem;letter-spacing:.2em}
+
   .burger{display:grid;place-items:center}
   .nav-links{position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(7,6,5,.97);border-bottom:1px solid var(--line);padding:0 6%;max-height:0;overflow:hidden;transition:max-height .5s var(--ease),padding .5s}
   .nav-links.open{max-height:420px;padding:14px 6% 22px}
@@ -259,7 +341,7 @@ footer p{color:var(--muted);font-size:.93rem;max-width:560px;margin:0 auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
   .reveal,.reveal-l,.reveal-r{opacity:1;transform:none}
-  .hero-bg .kb{animation:none}
+  .hero-bg .kb,.wheel,.wheel-chip,.wheel-center,.seal svg,.svc .icon::before{animation:none}
 }
 </style>
 </head>
@@ -301,6 +383,18 @@ footer p{color:var(--muted);font-size:.93rem;max-width:560px;margin:0 auto}
       <a class="btn btn-gold" href="#booking" data-i18n="heroCta1">درخواست رزرو</a>
       <a class="btn btn-ghost" href="#halls" data-i18n="heroCta2">دیدن تالارها</a>
     </div>
+    <div class="wheel-wrap">
+      <div class="wheel" role="navigation" aria-label="Rotating menu">
+        <a class="wheel-item" style="--a:0deg" href="#about"><span class="wheel-chip"><svg viewBox="0 0 24 24"><path d="M12 3l6 9-6 9-6-9z"/></svg><b data-i18n="navAbout">درباره ما</b></span></a>
+        <a class="wheel-item" style="--a:60deg" href="#halls"><span class="wheel-chip"><svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M2 21h20M12 21v-6"/></svg><b data-i18n="navHalls">تالارها</b></span></a>
+        <a class="wheel-item" style="--a:120deg" href="#services"><span class="wheel-chip"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><b data-i18n="navServices">خدمات</b></span></a>
+        <a class="wheel-item" style="--a:180deg" href="#gallery"><span class="wheel-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg><b data-i18n="navGallery">گالری</b></span></a>
+        <a class="wheel-item" style="--a:240deg" href="#testimonials"><span class="wheel-chip"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><b data-i18n="navReviews">نظرات</b></span></a>
+        <a class="wheel-item" style="--a:300deg" href="#booking"><span class="wheel-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b data-i18n="navBooking">رزرو</b></span></a>
+        <span class="wheel-center"><span class="diamond"></span><span data-i18n="wheelCenter">بخش‌ها</span></span>
+      </div>
+      <p class="wheel-hint" data-i18n="wheelHint">برای رفتن به هر بخش، روی آن بزنید</p>
+    </div>
   </div>
   <div class="scroll-hint"><span class="mouse"></span><span data-i18n="scrollHint">اسکرول کنید</span></div>
 </header>
@@ -312,6 +406,11 @@ footer p{color:var(--muted);font-size:.93rem;max-width:560px;margin:0 auto}
     <div class="about-grid">
       <div class="about-img reveal-r">
         <img class="main" loading="lazy" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1200&auto=format&fit=crop" alt="Wedding reception under lights">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><defs><path id="sealCircle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <text><textPath href="#sealCircle">Zarrin Hall · Herat · Golden Nights · </textPath></text></svg>
+          <span class="seal-core"></span>
+        </div>
         <img class="small" loading="lazy" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop" alt="Elegant wedding table decoration">
       </div>
       <div class="about-txt reveal-l">
@@ -543,7 +642,7 @@ const DICT = {
 fa:{title:"تالار زرین | Zarrin Hall & Hotel — نمونه دمو",demoBadge:"نمونه دمو",brand:"تالار زرین",
 navAbout:"درباره ما",navHalls:"تالارها",navServices:"خدمات",navGallery:"گالری",navBooking:"رزرو",
 heroTitle:"تالار زرین",heroSub:"جایی که زیباترین شب زندگی‌تان، در شکوه طلا و نور، به خاطره‌ای ماندگار بدل می‌شود.",
-heroCta1:"درخواست رزرو",heroCta2:"دیدن تالارها",scrollHint:"اسکرول کنید",
+heroCta1:"درخواست رزرو",heroCta2:"دیدن تالارها",scrollHint:"اسکرول کنید",navReviews:"نظرات",wheelCenter:"بخش‌ها",wheelHint:"برای رفتن به هر بخش، روی آن بزنید",
 marquee:["تالار عروسی","هتل مجلل","پذیرایی","دیزاین و گل‌آرایی","عکاسی","موسیقی زنده","هرات"],
 aboutTitle:"شکوهی طلایی برای جشن‌های شما در هرات",
 aboutP1:"تالار زرین با معماری باشکوه، لوسترهای کریستالی و فضایی گرم و مجلل، میزبان عروسی‌ها، نامزدی‌ها و مهمانی‌های خاص شماست؛ جایی که هر جزئیات با دقت طراحی شده تا شب شما بی‌نقص بدرخشد.",
@@ -580,7 +679,7 @@ credit:"ساخته‌شده توسط هارون عمر"},
 en:{title:"Zarrin Hall & Hotel — Demo",demoBadge:"Demo",brand:"Zarrin Hall",
 navAbout:"About",navHalls:"Halls",navServices:"Services",navGallery:"Gallery",navBooking:"Book Now",
 heroTitle:"Zarrin Hall",heroSub:"Where the most beautiful night of your life becomes a timeless memory, in golden splendour and light.",
-heroCta1:"Request a Booking",heroCta2:"Explore the Halls",scrollHint:"Scroll",
+heroCta1:"Request a Booking",heroCta2:"Explore the Halls",scrollHint:"Scroll",navReviews:"Reviews",wheelCenter:"Explore",wheelHint:"Tap any section to jump to it",
 marquee:["Wedding Hall","Luxury Hotel","Catering","Decor & Flowers","Photography","Live Music","Herat"],
 aboutTitle:"Golden splendour for your celebrations in Herat",
 aboutP1:"With grand architecture, crystal chandeliers and a warm, luxurious atmosphere, Zarrin Hall hosts your weddings, engagements and special celebrations — every detail designed so your night shines flawlessly.",
@@ -658,7 +757,7 @@ function applyLang(next){
   buildMarquee();
   showSlide(slideIdx);
 }
-document.getElementById("langBtn").addEventListener("click", () => applyLang(lang === "fa" ? "en" : "fa"));
+document.getElementById("langBtn").addEventListener("click", () => { applyLang(lang === "fa" ? "en" : "fa"); navLinks.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); });
 
 /* ================= nav ================= */
 const nav = document.getElementById("nav");
